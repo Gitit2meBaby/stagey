@@ -1,7 +1,7 @@
-export default function reg_gold_and_green() {
+export default function red_gold_and_green() {
   return (
     <main className="song-page">
-      <h1>Reg Gold and Green</h1>
+      <h1>Red Gold and Green</h1>
       <h2>Gm</h2>
       <h3>1 - 4</h3>
       G|-----------------------------|<br></br>
