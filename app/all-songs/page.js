@@ -52,7 +52,6 @@ const songs = [
   { title: "Rebel Music", href: "/rebel-music" },
   { title: "Ambush in the Night", href: "/ambush-in-the-night" },
   { title: "Heathen", href: "/heathen" },
-  { title: "Do you love", href: "/do-you-love" },
   { title: "Sun is shining", href: "/sun-is-shining" },
   { title: "Dancing in the moonlight", href: "/dancing-in-the-moonlight" },
   { title: "Johnny be good", href: "/johnny-be-good" },
