@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function ShareSetButton({ title }) {
+export default function ShareSetButton({ title, isGig }) {
   const [copied, setCopied] = useState(false);
 
   async function handleShare() {
@@ -30,7 +30,7 @@ export default function ShareSetButton({ title }) {
 
   return (
     <button type="button" className="share-set-button" onClick={handleShare}>
-      {copied ? "Link Copied ✓" : "Share Set"}
+      {copied ? "Link Copied ✓" : isGig ? "Share Gig" : "Share Set"}
     </button>
   );
 }
