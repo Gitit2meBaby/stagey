@@ -71,10 +71,13 @@ function splitSongSlugs(joined) {
   return result;
 }
 
-export function encodeSetSlug(title, songSlugsInOrder) {
-  const titleSlug = titleToSlug(title) || "set";
-  const songsPart = songSlugsInOrder.join("-");
-  return `${titleSlug}--${songsPart}`;
+// A gig lives in the URL: "title--set1songs--set2songs". "--" separates
+// the parts, so a link with a single set looks just like the old ones.
+export const MAX_SETS = 4;
+
+export function encodeSetSlug(title, sets) {
+  const titleSlug = titleToSlug(title).replace(/^-+|-+$/g, "") || "set";
+  return [titleSlug, ...sets.map((songSlugs) => songSlugs.join("-"))].join("--");
 }
 
 // ---------------------------------------------------------------------
@@ -113,13 +116,7 @@ export function saveSetLink(title, slug) {
 }
 
 export function decodeSetSlug(slug) {
-  const sepIndex = slug.indexOf("--");
-  if (sepIndex === -1) {
-    return { title: slug, songSlugs: [] };
-  }
-
-  const titleSlug = slug.slice(0, sepIndex);
-  const songsPart = slug.slice(sepIndex + 2);
+  const [titleSlug, ...songParts] = slug.split(/-{2,}/);
 
   const title = titleSlug
     .split("-")
@@ -127,11 +124,13 @@ export function decodeSetSlug(slug) {
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
 
-  const songSlugs = splitSongSlugs(songsPart);
+  const sets = songParts
+    .map((part) =>
+      splitSongSlugs(part).map((songSlug) =>
+        ALL_SONGS.find((s) => s.slug === songSlug),
+      ),
+    )
+    .filter((set) => set.length > 0);
 
-  const songs = songSlugs
-    .map((slug) => ALL_SONGS.find((s) => s.slug === slug))
-    .filter(Boolean);
-
-  return { title, songs };
+  return { title, sets };
 }

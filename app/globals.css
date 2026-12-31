@@ -340,6 +340,59 @@ a {
   color: var(--cream-dim);
 }
 
+.saved-set {
+  margin-bottom: 14px;
+  color: var(--cream);
+  line-height: 1.5;
+}
+
+.saved-set p {
+  margin: 0;
+}
+
+.saved-set .section-label {
+  margin-bottom: 4px;
+}
+
+.edit-set-button,
+.save-set-button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  border: 1.5px solid var(--green);
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--sans);
+}
+
+.edit-set-button {
+  margin-bottom: 20px;
+  background: transparent;
+  color: var(--cream-dim);
+  border-color: var(--stage-border);
+}
+
+.save-set-button {
+  margin-top: 22px;
+  background: var(--green-dim);
+  color: var(--cream);
+}
+
+.save-set-button:disabled {
+  background: var(--stage-panel);
+  border-color: var(--stage-border);
+  color: var(--cream-dim);
+}
+
+.save-set-button + .create-set-button {
+  margin-top: 12px;
+}
+
+.gig-set {
+  margin-bottom: 28px;
+}
+
 /* =========================================
    CHART PAGES — the actual song charts
    (paper background, tuned for on-stage reading)
